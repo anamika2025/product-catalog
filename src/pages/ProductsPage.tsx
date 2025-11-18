@@ -11,43 +11,38 @@ const ProductsPage: React.FC = () => {
   useEffect(() => {
     if (id) {
       fetchProductById(Number(id))
-        .then((data) => {
-          setProduct(data);
+        .then((res) => {
+          setProduct(res);
           setLoading(false);
         })
         .catch(() => setLoading(false));
     }
   }, [id]);
 
-  if (loading) return <p className="p-4">Loading...</p>;
-  if (!product) return <p className="p-4">Product not found</p>;
+  if (loading) return <p className="page-container">Loading...</p>;
+  if (!product) return <p className="page-container">Product not found</p>;
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
-      <Link to="/" className="text-blue-600 underline">
-        Back to products
-      </Link>
+    <div className="page-container">
+      <Link to="/" className="back-link">← Back to products</Link>
 
-      <div className="flex flex-col md:flex-row gap-6 mt-6">
+      <div className="product-detail-layout">
         <img
           src={product.imageUrl}
           alt={product.name}
-          className="w-full md:w-1/3 object-contain bg-gray-100 p-4 rounded"
+          className="product-detail-img"
         />
 
-        <div className="flex-1">
-          <h1 className="text-2xl font-bold">{product.name}</h1>
-          <p className="text-green-600 text-xl mt-2">${product.price}</p>
-
-          <p className="mt-3 text-gray-700">{product.description}</p>
-
-          <p className="mt-4">
-            <strong>Category:</strong> {product.category}
+        <div className="product-detail-text">
+          <h1 className="text-3xl font-bold">{product.name}</h1>
+          <p className="text-green-600 text-2xl font-semibold mt-3">
+            ${product.price}
           </p>
 
-          <p className="mt-1">
-            <strong>Stock:</strong> {product.stockQuantity}
-          </p>
+          <p className="mt-4 text-gray-700">{product.description}</p>
+
+          <p className="mt-4"><strong>Category:</strong> {product.category}</p>
+          <p><strong>Stock:</strong> {product.stockQuantity}</p>
         </div>
       </div>
     </div>
